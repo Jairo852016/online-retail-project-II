@@ -1,0 +1,60 @@
+=== EDA Summary – Online Retail ===
+Generated at: 2025-10-03 19:42:21
+Source table: transactions (SQLite @ ../db/online_retail_clean.db)
+
+1) What does the dataset contain?
+   Transactional e-commerce records with invoice, product, quantity, pricing, timestamp, customer, and country information.
+
+2) Field descriptions:
+   - Invoice [int64] – Identificador de factura (string). En el raw, facturas anuladas suelen iniciar con 'C'. | nulls: 0
+   - StockCode [object] – Código del producto (string). | nulls: 0
+   - Description [object] – Nombre del producto (texto). | nulls: 0
+   - Quantity [int64] – Cantidad vendida en la línea (entero; en el raw, valores negativos indican devoluciones). | nulls: 0
+   - InvoiceDate [datetime64[ns]] – Fecha y hora de la transacción (datetime). | nulls: 0
+   - Price [float64] – Precio del producto (numérico). | nulls: 0
+   - CustomerID [float64] – Identificador de cliente (categórico; en el raw hay nulos). | nulls: 0
+   - Country [object] – País del cliente (categórico). | nulls: 0
+   - Revenue [float64] – Campo derivado = Quantity × tPrice (numérico). | nulls: 0
+
+3) High-level metadata:
+   - Rango temporal: 2009-12-01 → 2010-12-09
+   - Filas × columnas: 407,664 × 9
+   - Facturas únicas: 19,213
+   - Clientes únicos: 4,312
+   - Productos únicos: 4,017
+   - Países: 37
+   - Revenue total (según UnitPrice): 8,832,003.27
+   - Valor promedio por factura (AOV): 459.69 (mediana: 303.54)
+   - Ítems promedio por factura: 288.26 (mediana: 148.00)
+   - Filas duplicadas (exact match): 6,748
+
+4) Top countries by revenue (Top 10):
+   - United Kingdom: 7,414,755.96
+   - EIRE: 356,085.21
+   - Netherlands: 268,786.00
+   - Germany: 202,395.32
+   - France: 146,215.42
+   - Sweden: 53,171.39
+   - Denmark: 50,906.85
+   - Spain: 47,601.42
+   - Switzerland: 43,921.39
+   - Australia: 31,446.80
+
+5) Top products by quantity (Top 10):
+   - WHITE HANGING HEART T-LIGHT HOLDER: 56,915
+   - WORLD WAR 2 GLIDERS ASSTD DESIGNS: 54,754
+   - BROCADE RING PURSE: 48,166
+   - PACK OF 72 RETRO SPOT CAKE CASES: 45,156
+   - ASSORTED COLOUR BIRD ORNAMENT: 44,551
+   - 60 TEATIME FAIRY CAKE CASES: 35,806
+   - PACK OF 60 PINK PAISLEY CAKE CASES: 31,006
+   - JUMBO BAG RED RETROSPOT: 29,578
+   - SMALL POPCORN HOLDER: 25,718
+   - BLACK AND WHITE PAISLEY FLOWER MUG: 25,685
+
+6) Suggested additional metadata:
+   - Ventas mensuales por país y global.
+   - Recencia (última compra por cliente), frecuencia (nº facturas) y valor monetario (RFM).
+   - Distribución por día de la semana y hora del día.
+   - Ticket promedio por país y dispersión de precios unitarios.
+   - Porcentaje del revenue concentrado en Top-N productos/países (curva de Pareto).
